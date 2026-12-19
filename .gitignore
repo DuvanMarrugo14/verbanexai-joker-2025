@@ -3,6 +3,5 @@ __pycache__/
 .venv/
 data/
 output/
-mbart-pun-checkpoint/
-mbart-pun-lora/
+checkpoints/
 *.log

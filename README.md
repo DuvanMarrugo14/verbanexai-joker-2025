@@ -37,22 +37,20 @@ The JOKER data is shared by the lab organizers with registered participants and 
 {"dough": "blé", "interest": "intérêt"}
 ```
 
-Then run the pipeline:
+Then run the pipeline with the `joker` command:
 
 ```bash
-uv run python tag_and_augment.py --train_in data/train.json --test_in data/test.json \
-    --pun_dict data/pun_dict.json --train_out data/train_tagged.json --test_out data/test_tagged.json
-uv run python add_features.py --in_train data/train_tagged.json --in_test data/test_tagged.json \
-    --out_train data/train_features.json --out_test data/test_features.json
+uv run joker tag --train_in data/train.json --test_in data/test.json --pun_dict data/pun_dict.json
+uv run joker features --in_train data/train_tagged.json --in_test data/test_tagged.json
 
-uv run python finetune_mbart.py --train data/train_features.json --test data/test_features.json
-uv run python train_mbart_lora.py --train data/train_tagged.json --test data/test_tagged.json
+uv run joker finetune --train data/train_features.json --test data/test_features.json
+uv run joker lora --train data/train_tagged.json --test data/test_tagged.json --merge
 
-uv run python decode_with_force.py --ckpt mbart-pun-checkpoint --test data/test.json \
-    --pun_dict data/pun_dict.json --out output/predictions.json
+uv run joker decode --ckpt checkpoints/mbart-pun --test data/test.json --pun_dict data/pun_dict.json
+uv run joker evaluate --checkpoint checkpoints/mbart-pun --test_json data/dev.json
 ```
 
-`evaluate_mbart.py` translates a file and reports BLEU or BERTScore when it has French references.
+`uv run joker <command> --help` lists the options of each step. Outputs go to `data/`, `checkpoints/` and `output/`.
 
 ## Citation
 
