@@ -1,0 +1,35 @@
+[project]
+name = "verbanexai-joker-2025"
+version = "0.1.0"
+description = "English to French pun translation with mBART-50, LoRA and dictionary-guided forced decoding (CLEF JOKER 2025 Task 2)."
+readme = "README.md"
+license = "GPL-3.0-only"
+authors = [{ name = "Duván Andrés Marrugo Tobón" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch==2.3.0",
+    "transformers==4.51.3",
+    "datasets>=2.21,<3",
+    "peft==0.10.0",
+    "accelerate==1.7.0",
+    "sentencepiece==0.2.0",
+    "protobuf>=5,<7",
+    "g2p-en==2.1.0",
+    "nltk>=3.9.1",
+    "numpy<2",
+    "pyarrow<20",
+    "sacrebleu>=2.4",
+    "bert-score>=0.3.13",
+    "tqdm>=4.66",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
